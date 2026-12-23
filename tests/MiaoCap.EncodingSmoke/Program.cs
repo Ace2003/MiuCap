@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
 using System.IO;
@@ -80,16 +81,20 @@ try
     Console.WriteLine($"{(bottomIsBlue ? "PASS" : "FAIL")} encoded bottom row stays on bottom (R={bottomRed}, B={bottomBlue})");
 
     var cancelPath = Path.Combine(tempDirectory, "cancelled.mp4");
+    var asyncStartReady = false;
     using (var recording = new ScreenRecordingService())
     {
-        recording.Start(new CaptureRegion(0, 0, 64, 64), cancelPath, 10, watermarkEnabled: false);
-        await Task.Delay(200);
+        var startupWatch = Stopwatch.StartNew();
+        await recording.StartAsync(new CaptureRegion(0, 0, 64, 64), cancelPath, 10, watermarkEnabled: false);
+        startupWatch.Stop();
+        asyncStartReady = recording.IsRecording;
+        Console.WriteLine($"{(asyncStartReady ? "PASS" : "FAIL")} asynchronous recording startup reaches capture state ({startupWatch.ElapsedMilliseconds} ms)");
         await recording.CancelAsync();
     }
 
     var cancelDeleted = !File.Exists(cancelPath);
     Console.WriteLine($"{(cancelDeleted ? "PASS" : "FAIL")} cancelled recording removes its partial output");
-    return topIsRed && bottomIsBlue && cancelDeleted ? 0 : 1;
+    return topIsRed && bottomIsBlue && asyncStartReady && cancelDeleted ? 0 : 1;
 }
 finally
 {

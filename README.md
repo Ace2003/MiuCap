@@ -23,7 +23,7 @@ Working in `dist/MiaoCap`:
 - Compact light blue-white annotation toolbars with icon+label buttons and active-tool state
 - Centered Paint-style red text editor with free dragging and Enter-to-fix behavior
 - Save As suggestions use an unused `-copy` filename
-- Real 30 FPS region recording with H.264 MP4 output and transparent Miu watermark
+- Fast recording startup: encoder initialization runs asynchronously behind a 360 ms feedback animation, using the software H.264 path to avoid hardware probing delays
 - Recording status dot with compact Annotate, Cancel, and Stop controls
 - Live recording annotation uses a compact semi-transparent toolbar at the screen top center; it drags left/right along the top, hides immediately on focus loss, and reveals at its current top-edge position
 - Recording controls are compact, draggable, and semi-transparent, showing only a red status dot plus Annotate, Cancel, and Stop
@@ -75,8 +75,8 @@ Captures are saved to `Pictures\Miu Cap` by default. Screenshots are PNG; record
 
 - Release build: 0 warnings, 0 errors.
 - Core smoke checks: 39/39 passed.
-- WPF UI smoke checks: 119/119 passed.
-- Encoding orientation and cancellation smoke checks: 3/3 passed.
+- WPF UI smoke checks: 120/120 passed.
+- Encoding orientation, async startup, and cancellation smoke checks: 4/4 passed.
 - Real desktop screenshot, clipboard, PNG export, recording, and annotation verified.
 - Miu toolbar uses embedded image hit areas, drags directly, and opens Settings from the ring charm.
 - The cleaned Miu artwork has no dark backdrop on the real desktop.

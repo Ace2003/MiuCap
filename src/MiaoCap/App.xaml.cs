@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System.Diagnostics;
+using System.IO;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Windows;
@@ -307,15 +308,16 @@ public partial class App : Application
                 return;
             }
 
-            await RecordingStartWindow.ShowAsync(region.Value, _settings);
             var outputPath = CreateOutputPath(".mp4");
+            var startFeedback = RecordingStartWindow.ShowAsync(region.Value, _settings);
             _recordingDocument = new AnnotationDocument();
             _recordingAnnotationOverlay = new RecordingAnnotationOverlay(region.Value, _recordingDocument, _settings);
             _recordingAnnotationOverlay.InitializeHidden();
             _recordingAnnotationOverlay.DoneRequested += (_, _) => HandleAnnotateRequested();
             var annotationScale = _recordingAnnotationOverlay.GetAnnotationScale();
             _recordingService = new ScreenRecordingService();
-            _recordingService.Start(
+            var startupWatch = Stopwatch.StartNew();
+            await _recordingService.StartAsync(
                 region.Value,
                 outputPath,
                 30,
@@ -323,6 +325,8 @@ public partial class App : Application
                 annotationScale.X,
                 annotationScale.Y,
                 _settings.WatermarkEnabled);
+            startupWatch.Stop();
+            AppLog.Write($"Recording startup completed in {startupWatch.ElapsedMilliseconds} ms");
             _viewModel.MarkRecordingStarted();
             SoundService.PlayRecord();
 
@@ -332,6 +336,7 @@ public partial class App : Application
             _recordingControl.CancelRequested += (_, _) => _recordingStop.TrySetResult(false);
             _recordingControl.AnnotateRequested += (_, _) => HandleAnnotateRequested();
             _recordingControl.ShowControl();
+            await startFeedback;
 
             var saveRecording = await _recordingStop.Task;
             await StopRecordingAsync(saveRecording);

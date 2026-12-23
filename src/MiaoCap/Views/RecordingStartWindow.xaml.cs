@@ -20,7 +20,7 @@ public partial class RecordingStartWindow : Window
         StartMiu.AnimationsEnabled = settings.AnimationsEnabled;
         _closeTimer = new DispatcherTimer
         {
-            Interval = TimeSpan.FromMilliseconds(580)
+            Interval = TimeSpan.FromMilliseconds(360)
         };
         _closeTimer.Tick += (_, _) => Close();
         Loaded += OnLoaded;
@@ -42,12 +42,12 @@ public partial class RecordingStartWindow : Window
         StartMiu.PlayBite();
         var animation = new DoubleAnimationUsingKeyFrames
         {
-            Duration = TimeSpan.FromMilliseconds(580)
+            Duration = TimeSpan.FromMilliseconds(360)
         };
         animation.KeyFrames.Add(new LinearDoubleKeyFrame(0, KeyTime.FromTimeSpan(TimeSpan.Zero)));
-        animation.KeyFrames.Add(new LinearDoubleKeyFrame(-38, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(260))));
-        animation.KeyFrames.Add(new LinearDoubleKeyFrame(-54, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(360))));
-        animation.KeyFrames.Add(new LinearDoubleKeyFrame(0, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(580))));
+        animation.KeyFrames.Add(new LinearDoubleKeyFrame(-24, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(160))));
+        animation.KeyFrames.Add(new LinearDoubleKeyFrame(-34, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(220))));
+        animation.KeyFrames.Add(new LinearDoubleKeyFrame(0, KeyTime.FromTimeSpan(TimeSpan.FromMilliseconds(360))));
         BiteDot.BeginAnimation(UIElement.OpacityProperty, animation);
         _closeTimer.Start();
     }

@@ -55,7 +55,7 @@ public sealed class ScreenRecordingService : IDisposable
             throw new ArgumentException("Recording region is empty.", nameof(region));
         }
 
-        var options = new VideoEncodingOptions(region.Width, region.Height, fps);
+        var options = new VideoEncodingOptions(region.Width, region.Height, fps, PreferHardware: false);
         Region = new CaptureRegion(region.X, region.Y, options.NormalizedWidth, options.NormalizedHeight);
         OutputPath = outputPath;
         _document = document;
@@ -68,6 +68,16 @@ public sealed class ScreenRecordingService : IDisposable
         _cancellation = new CancellationTokenSource();
         _captureTask = Task.Run(() => CaptureLoop(_cancellation.Token));
     }
+
+    public Task StartAsync(
+        CaptureRegion region,
+        string outputPath,
+        int fps = 30,
+        AnnotationDocument? document = null,
+        float annotationScaleX = 1f,
+        float annotationScaleY = 1f,
+        bool watermarkEnabled = true) =>
+        Task.Run(() => Start(region, outputPath, fps, document, annotationScaleX, annotationScaleY, watermarkEnabled));
 
     public async Task StopAsync()
     {

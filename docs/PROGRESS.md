@@ -219,12 +219,21 @@ Implemented and verified:
 - Generated a multi-size `icon.ico` from the supplied `icon.png` and switched the executable/tray icon source.
 - Added the MIT license for the open-source repository.
 
+### Fast recording startup
+
+Implemented and verified:
+
+- Shortened the recording feedback animation from 580 ms to 360 ms.
+- Ran encoder initialization asynchronously and overlapped it with the feedback animation instead of blocking startup first.
+- Switched recording startup to the software H.264 path to avoid hardware encoder probing delays.
+- Added async startup coverage; the smoke probe reached capture state in 37 ms on a 64×64 region.
+
 ### Verification summary
 
 - `scripts\build.ps1`: **0 warnings, 0 errors**.
 - Smoke harness: **39/39 passed**.
-- WPF UI smoke harness: **119/119 passed**.
-- Encoding orientation and cancellation smoke harness: **3/3 passed**.
+- WPF UI smoke harness: **120/120 passed**.
+- Encoding orientation, async startup, and cancellation smoke harness: **4/4 passed**.
 - Packaged build output launched on the real desktop; screenshot preview and recording controls showed enabled Annotate buttons, and the recording button opened live annotation.
 - Miu artwork embedded actions, direct dragging, and ring-charm Settings entry were verified.
 - Right-click opened the ContextMenu without an error dialog.

@@ -215,3 +215,15 @@ Verified basis:
 - WPF UI smoke checks passed 119/119.
 - Encoding orientation and cancellation smoke checks passed 3/3.
 - A live WPF host verified Move-mode restoration and translucent toolbar styling.
+
+## 2026-12-24 — Faster recording startup
+
+> Recording now overlaps a shorter 360 ms feedback animation with asynchronous software-encoder initialization, removing the previous sequential delay. The smoke probe reached capture state in 37 ms on a 64×64 region.
+
+Verified basis:
+
+- Release build completed with 0 warnings and 0 errors.
+- Core smoke checks passed 39/39.
+- WPF UI smoke checks passed 120/120.
+- Encoding orientation, async startup, and cancellation smoke checks passed 4/4.
+- The async startup probe reported 37 ms to capture state on a 64×64 region.

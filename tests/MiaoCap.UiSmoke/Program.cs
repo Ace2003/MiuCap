@@ -81,6 +81,7 @@ static int Run()
         var recordingWindow = new RecordingControlWindow(new CaptureRegion(0, 0, 100, 100), settings);
         var snapshotWindow = new ScreenshotAnnotationWindow(CreateSyntheticScreenshot(), settings);
         var recordingToolBarWindow = new AnnotationToolBarWindow(new CaptureRegion(100, 100, 800, 450), settings);
+        var recordingStartWindow = new RecordingStartWindow(new CaptureRegion(100, 100, 800, 450), settings);
         var annotationToolBar = new AnnotationToolBar();
         var annotationCanvas = new AnnotationCanvas();
         Window? annotationHost = null;
@@ -332,6 +333,8 @@ static int Run()
             Check("recording controls are compact", recordingWindow.Width <= 340 && recordingWindow.Height <= 80);
             Check("recording controls show only the status dot and actions", FindByName(recordingWindow, "RecordDot") is not null && FindByName(recordingWindow, "TimerText") is null && FindByName(recordingWindow, "ControlMiu") is null);
             Check("recording controls support window dragging", recordingWindow.GetType().GetMethod("RecordingSurface_MouseLeftButtonDown", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic) is not null);
+            var recordingCloseTimer = recordingStartWindow.GetType().GetField("_closeTimer", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic)?.GetValue(recordingStartWindow) as System.Windows.Threading.DispatcherTimer;
+            Check("recording start feedback no longer blocks startup", recordingCloseTimer is not null && recordingCloseTimer.Interval <= TimeSpan.FromMilliseconds(400));
             var recordingCancelRaised = false;
             if (recordingCancelButton is not null)
             {
@@ -587,6 +590,7 @@ static int Run()
         }
         finally
         {
+            recordingStartWindow.Close();
             recordingToolBarWindow.Close();
             snapshotWindow.Close();
             visualAnnotationWindow?.Close();
