@@ -1,0 +1,11 @@
+Miu Cap snapshot and toolbar verification — 2026-12-24
+
+PASS scripts/build.ps1 completed with 0 warnings and 0 errors.
+PASS core smoke checks: 39/39.
+PASS WPF UI smoke checks: 80/80.
+PASS encoding orientation smoke checks: 2/2.
+PASS capture flow opens the borderless snapshot workspace directly.
+PASS snapshot uses roughly three quarters of the work area and high-quality scaling.
+PASS screenshot toolbar exposes Line, Pen, Rectangle, Text, Occlusion, Copy, and Save As.
+PASS recording annotation uses a matching single-row light toolbar without the mascot card.
+PASS runtime evidence was rendered for the snapshot workspace and recording toolbar.

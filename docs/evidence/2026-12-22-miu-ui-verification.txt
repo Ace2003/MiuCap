@@ -1,0 +1,6 @@
+﻿PASS floating toolbar window appeared: ControlType.Window 1640,113,250,250
+PASS toolbar screenshot saved: E:\20261221\case1\docs\evidence\2026-12-22-miu-toolbar.png
+PASS toolbar screen capture saved: E:\20261221\case1\docs\evidence\2026-12-22-miu-toolbar-screen.png
+PASS capture hover effect captured: E:\20261221\case1\docs\evidence\2026-12-22-miu-capture-hover.png
+PASS record hover effect captured: E:\20261221\case1\docs\evidence\2026-12-22-miu-record-hover.png
+FAIL Exception calling "Drag" with "6" argument(s): "The operation completed successfully"

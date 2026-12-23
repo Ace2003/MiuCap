@@ -1,0 +1,10 @@
+Miu Cap Move mode and icon verification — 2026-12-24
+
+PASS scripts/build.ps1 completed with 0 warnings and 0 errors.
+PASS core smoke checks: 39/39.
+PASS WPF UI smoke checks: 119/119.
+PASS encoding orientation and cancellation smoke checks: 3/3.
+PASS screenshot toolbar defaults to Move and uses a semi-transparent light-blue surface.
+PASS selecting Move after annotation restores browse/drag mode.
+PASS application icon is generated from icon.png as a multi-size ICO.
+PASS MIT license is present for open-source publication.

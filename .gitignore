@@ -1,0 +1,24 @@
+# Portable tooling and build outputs
+.tools/
+artifacts/
+dist/
+
+# .NET
+**/bin/
+**/obj/
+.vs/
+*.user
+*.suo
+
+# Local captures and logs
+captures/
+*.log
+
+# Local reference and probe media
+mioamiao.jpg
+probe.mp4
+record-probe.mp4
+
+# OS
+Thumbs.db
+Desktop.ini

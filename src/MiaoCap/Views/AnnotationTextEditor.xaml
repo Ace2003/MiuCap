@@ -1,0 +1,46 @@
+<UserControl x:Class="MiaoCap.Views.AnnotationTextEditor"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             Width="120"
+             Height="44"
+             FontSize="20"
+             Background="Transparent"
+             Cursor="SizeAll"
+             Focusable="False"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True"
+             PreviewMouseLeftButtonDown="Editor_PreviewMouseLeftButtonDown"
+             PreviewMouseMove="Editor_PreviewMouseMove"
+             PreviewMouseLeftButtonUp="Editor_PreviewMouseLeftButtonUp"
+             LostMouseCapture="Editor_LostMouseCapture">
+    <Grid>
+        <Rectangle x:Name="EditorBorder"
+                   Fill="Transparent"
+                   Stroke="{StaticResource AnnotationRed}"
+                   StrokeThickness="1"
+                   IsHitTestVisible="False" />
+        <Rectangle Width="5" Height="5" Fill="{StaticResource AnnotationRed}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="-2" IsHitTestVisible="False" />
+        <Rectangle Width="5" Height="5" Fill="{StaticResource AnnotationRed}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="-2" IsHitTestVisible="False" />
+        <Rectangle Width="5" Height="5" Fill="{StaticResource AnnotationRed}" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="-2" IsHitTestVisible="False" />
+        <Rectangle Width="5" Height="5" Fill="{StaticResource AnnotationRed}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="-2" IsHitTestVisible="False" />
+        <TextBox x:Name="Editor"
+                 Background="Transparent"
+                 BorderThickness="0"
+                 Padding="6,4"
+                 FontFamily="Segoe UI Variable, Segoe UI, Microsoft YaHei UI"
+                 Foreground="{StaticResource AnnotationRed}"
+                 CaretBrush="{StaticResource AnnotationRed}"
+                 SelectionBrush="#F6B7B7"
+                 Cursor="IBeam"
+                 AcceptsReturn="False"
+                 TextWrapping="NoWrap"
+                 VerticalContentAlignment="Center"
+                 AutomationProperties.Name="批注文本输入框"
+                 TextChanged="Editor_TextChanged"
+                 KeyDown="Editor_KeyDown"
+                 LostFocus="Editor_LostFocus" />
+    </Grid>
+</UserControl>

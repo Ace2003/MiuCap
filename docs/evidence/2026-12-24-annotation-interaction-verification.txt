@@ -1,0 +1,13 @@
+Miu Cap annotation interaction verification — 2026-12-24
+
+PASS scripts/build.ps1 completed with 0 warnings and 0 errors.
+PASS core smoke checks: 39/39.
+PASS WPF UI smoke checks: 85/85.
+PASS encoding orientation smoke checks: 2/2.
+PASS snapshot and recording canvas start with drawing disabled.
+PASS clicking a snapshot tool enables annotation.
+PASS text editor opens centered with a dashed border and no header/button decorations.
+PASS text editor drags freely and Enter commits it.
+PASS screenshot toolbar exposes Undo, Copy, and Save As.
+PASS snapshot close button is transparent and borderless; its style turns red on hover.
+PASS runtime evidence was rendered for the snapshot and recording toolbar.

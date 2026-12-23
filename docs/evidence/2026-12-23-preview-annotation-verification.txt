@@ -1,0 +1,10 @@
+Miu Cap preview and annotation verification — 2026-12-23
+
+PASS scripts/build.ps1 completed with 0 warnings and 0 errors.
+PASS core smoke checks: 36/36.
+PASS WPF UI smoke checks: 71/71.
+PASS encoding orientation smoke checks: 2/2.
+PASS screenshot preview supports resizing, maximize/restore, and high-quality bitmap scaling.
+PASS live WPF host rendered the maximized preview with the synthetic screenshot visible.
+PASS shared screenshot/recording text editor clamped by its full bounds and dragged to the canvas top-left.
+PASS committed text remained aligned with the visible editor origin after top-left placement.

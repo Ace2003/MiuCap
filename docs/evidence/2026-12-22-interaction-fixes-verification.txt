@@ -1,0 +1,15 @@
+PASS process name is MiuCap
+PASS enlarged Miu component is 250x250 physical pixels at 125% DPI
+PASS Miu component drag moves the window
+PASS right-click opens ContextMenu without an error dialog
+PASS physical click on the red record button opens region selection
+PASS annotation text editor follows pointer coordinates
+PASS committed annotation text keeps the visible text origin
+PASS tray service reports a visible icon using the embedded Miu application icon
+PASS settings Exit button shuts down the application
+PASS cleaned Miu artwork has no dark backdrop on the real desktop
+PASS capture hover frost effect captured
+PASS record hover red highlight and fog effect captured
+PASS settings sound test invoked without error
+PASS watermark-enabled screenshot and recording contain the Miu mark
+PASS watermark-disabled screenshot and recording omit the Miu mark

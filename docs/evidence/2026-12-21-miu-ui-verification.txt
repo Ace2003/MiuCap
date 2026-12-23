@@ -1,0 +1,7 @@
+﻿PASS floating toolbar window appeared: ControlType.Window 1580,113,310,240
+PASS toolbar screenshot saved: E:\20261221\case1\docs\evidence\2026-12-21-miu-toolbar.png
+PASS toolbar Settings button invoked
+PASS settings window appeared: ControlType.Window 1208,0,713,825
+PASS settings Exit button is visible and enabled
+PASS settings screenshot saved: E:\20261221\case1\docs\evidence\2026-12-21-miu-settings.png
+PASS settings Exit button shut down the application

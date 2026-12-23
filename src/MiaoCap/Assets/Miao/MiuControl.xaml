@@ -1,0 +1,286 @@
+<UserControl x:Class="MiaoCap.Assets.Miao.MiuControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             Width="140" Height="140"
+             Focusable="False"
+             UseLayoutRounding="True"
+             SnapsToDevicePixels="True">
+    <UserControl.Resources>
+        <Style x:Key="MiuHitArea" TargetType="Button">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Storyboard x:Key="BreathStoryboard" RepeatBehavior="Forever" AutoReverse="True">
+            <DoubleAnimation Storyboard.TargetName="BreathTransform" Storyboard.TargetProperty="ScaleY" From="1" To="1.025" Duration="0:0:1.4" />
+            <DoubleAnimation Storyboard.TargetName="BreathTransform" Storyboard.TargetProperty="ScaleX" From="1" To="1.012" Duration="0:0:1.4" />
+        </Storyboard>
+        <Storyboard x:Key="BlinkStoryboard" RepeatBehavior="Forever">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="Eyelid" Storyboard.TargetProperty="Opacity" Duration="0:0:5.6">
+                <LinearDoubleKeyFrame KeyTime="0:0:4.90" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:5.00" Value="1" />
+                <LinearDoubleKeyFrame KeyTime="0:0:5.12" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:5.60" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="EyeTransform" Storyboard.TargetProperty="ScaleY" Duration="0:0:5.6">
+                <LinearDoubleKeyFrame KeyTime="0:0:4.90" Value="0.1" />
+                <LinearDoubleKeyFrame KeyTime="0:0:5.00" Value="1" />
+                <LinearDoubleKeyFrame KeyTime="0:0:5.12" Value="0.1" />
+                <LinearDoubleKeyFrame KeyTime="0:0:5.60" Value="0.1" />
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+        <Storyboard x:Key="WaveStoryboard" RepeatBehavior="2x" AutoReverse="True">
+            <DoubleAnimation Storyboard.TargetName="WaveTransform" Storyboard.TargetProperty="Angle" From="-1.5" To="1.5" Duration="0:0:0.12" />
+            <DoubleAnimation Storyboard.TargetName="FrostSpark" Storyboard.TargetProperty="Opacity" From="0.35" To="1" Duration="0:0:0.12" />
+        </Storyboard>
+        <Storyboard x:Key="BounceStoryboard">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="BounceTransform" Storyboard.TargetProperty="Y" Duration="0:0:0.34">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.10" Value="-5" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.22" Value="1" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.34" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+        <Storyboard x:Key="CaptureStoryboard">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="BounceTransform" Storyboard.TargetProperty="Y" Duration="0:0:0.72">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.16" Value="-4" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.72" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="CaptureFlash" Storyboard.TargetProperty="Opacity" Duration="0:0:0.72">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.18" Value="0.55" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.72" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="CaptureParticle0" Storyboard.TargetProperty="Opacity" Duration="0:0:0.72">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.18" Value="0.9" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.72" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimation Storyboard.TargetName="CaptureParticle0Transform" Storyboard.TargetProperty="X" From="0" To="-28" Duration="0:0:0.72" />
+            <DoubleAnimation Storyboard.TargetName="CaptureParticle0Transform" Storyboard.TargetProperty="Y" From="0" To="-22" Duration="0:0:0.72" />
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="CaptureParticle1" Storyboard.TargetProperty="Opacity" Duration="0:0:0.72">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.22" Value="0.85" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.72" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimation Storyboard.TargetName="CaptureParticle1Transform" Storyboard.TargetProperty="X" From="0" To="30" Duration="0:0:0.72" />
+            <DoubleAnimation Storyboard.TargetName="CaptureParticle1Transform" Storyboard.TargetProperty="Y" From="0" To="-18" Duration="0:0:0.72" />
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="CaptureParticle2" Storyboard.TargetProperty="Opacity" Duration="0:0:0.72">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.26" Value="0.8" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.72" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimation Storyboard.TargetName="CaptureParticle2Transform" Storyboard.TargetProperty="X" From="0" To="-18" Duration="0:0:0.72" />
+            <DoubleAnimation Storyboard.TargetName="CaptureParticle2Transform" Storyboard.TargetProperty="Y" From="0" To="20" Duration="0:0:0.72" />
+        </Storyboard>
+        <Storyboard x:Key="CaptureHoverStoryboard">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="CaptureSwoosh0" Storyboard.TargetProperty="Opacity" Duration="0:0:0.90">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.14" Value="0.95" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.34" Value="0.55" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.72" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimation Storyboard.TargetName="CaptureSwoosh0Transform" Storyboard.TargetProperty="X" From="0" To="-10" Duration="0:0:0.90" />
+            <DoubleAnimation Storyboard.TargetName="CaptureSwoosh0Transform" Storyboard.TargetProperty="Y" From="0" To="-8" Duration="0:0:0.90" />
+            <DoubleAnimationUsingKeyFrames BeginTime="0:0:0.10" Storyboard.TargetName="CaptureSwoosh1" Storyboard.TargetProperty="Opacity" Duration="0:0:0.80">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.16" Value="0.9" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.38" Value="0.5" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.76" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimation BeginTime="0:0:0.10" Storyboard.TargetName="CaptureSwoosh1Transform" Storyboard.TargetProperty="X" From="0" To="9" Duration="0:0:0.80" />
+            <DoubleAnimation BeginTime="0:0:0.10" Storyboard.TargetName="CaptureSwoosh1Transform" Storyboard.TargetProperty="Y" From="0" To="-7" Duration="0:0:0.80" />
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="CaptureFlash" Storyboard.TargetProperty="Opacity" Duration="0:0:0.90">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.38" Value="0.68" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.90" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="CaptureButtonHighlight" Storyboard.TargetProperty="Opacity" Duration="0:0:0.90">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.30" Value="0.85" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.90" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="CaptureParticle0" Storyboard.TargetProperty="Opacity" Duration="0:0:0.90">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.22" Value="0.95" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.90" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimation Storyboard.TargetName="CaptureParticle0Transform" Storyboard.TargetProperty="X" From="0" To="-30" Duration="0:0:0.90" />
+            <DoubleAnimation Storyboard.TargetName="CaptureParticle0Transform" Storyboard.TargetProperty="Y" From="0" To="-24" Duration="0:0:0.90" />
+            <DoubleAnimationUsingKeyFrames BeginTime="0:0:0.08" Storyboard.TargetName="CaptureParticle1" Storyboard.TargetProperty="Opacity" Duration="0:0:0.82">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.20" Value="0.9" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.82" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimation BeginTime="0:0:0.08" Storyboard.TargetName="CaptureParticle1Transform" Storyboard.TargetProperty="X" From="0" To="32" Duration="0:0:0.82" />
+            <DoubleAnimation BeginTime="0:0:0.08" Storyboard.TargetName="CaptureParticle1Transform" Storyboard.TargetProperty="Y" From="0" To="-18" Duration="0:0:0.82" />
+        </Storyboard>
+        <Storyboard x:Key="RecordHoverStoryboard">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="RecordFog0" Storyboard.TargetProperty="Opacity" Duration="0:0:0.95">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.12" Value="0.55" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.34" Value="0.32" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.90" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimation Storyboard.TargetName="RecordFog0Transform" Storyboard.TargetProperty="X" From="0" To="-34" Duration="0:0:0.95" />
+            <DoubleAnimation Storyboard.TargetName="RecordFog0Transform" Storyboard.TargetProperty="Y" From="0" To="-9" Duration="0:0:0.95" />
+            <DoubleAnimationUsingKeyFrames BeginTime="0:0:0.08" Storyboard.TargetName="RecordFog1" Storyboard.TargetProperty="Opacity" Duration="0:0:0.87">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.16" Value="0.48" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.40" Value="0.26" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.84" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimation BeginTime="0:0:0.08" Storyboard.TargetName="RecordFog1Transform" Storyboard.TargetProperty="X" From="0" To="-30" Duration="0:0:0.87" />
+            <DoubleAnimation BeginTime="0:0:0.08" Storyboard.TargetName="RecordFog1Transform" Storyboard.TargetProperty="Y" From="0" To="-13" Duration="0:0:0.87" />
+            <DoubleAnimationUsingKeyFrames BeginTime="0:0:0.16" Storyboard.TargetName="RecordFog2" Storyboard.TargetProperty="Opacity" Duration="0:0:0.79">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.18" Value="0.42" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.44" Value="0.2" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.76" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimation BeginTime="0:0:0.16" Storyboard.TargetName="RecordFog2Transform" Storyboard.TargetProperty="X" From="0" To="-25" Duration="0:0:0.79" />
+            <DoubleAnimation BeginTime="0:0:0.16" Storyboard.TargetName="RecordFog2Transform" Storyboard.TargetProperty="Y" From="0" To="-7" Duration="0:0:0.79" />
+            <DoubleAnimationUsingKeyFrames BeginTime="0:0:0.38" Storyboard.TargetName="RecordButtonHighlight" Storyboard.TargetProperty="Opacity" Duration="0:0:0.57">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.18" Value="1" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.57" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames BeginTime="0:0:0.42" Storyboard.TargetName="RecordGlow" Storyboard.TargetProperty="Opacity" Duration="0:0:0.53">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0.2" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.20" Value="0.95" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.53" Value="0.2" />
+            </DoubleAnimationUsingKeyFrames>
+        </Storyboard>
+        <Storyboard x:Key="RecordStoryboard">
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="BounceTransform" Storyboard.TargetProperty="Y" Duration="0:0:1.10">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.18" Value="3" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.36" Value="-5" />
+                <LinearDoubleKeyFrame KeyTime="0:0:1.10" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="RecordGlow" Storyboard.TargetProperty="Opacity" Duration="0:0:1.10">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0.2" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.22" Value="0.95" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.48" Value="0.35" />
+                <LinearDoubleKeyFrame KeyTime="0:0:1.10" Value="0.2" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="RecordFog0" Storyboard.TargetProperty="Opacity" Duration="0:0:1.10">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.30" Value="0.42" />
+                <LinearDoubleKeyFrame KeyTime="0:0:1.10" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimation Storyboard.TargetName="RecordFog0Transform" Storyboard.TargetProperty="X" From="0" To="24" Duration="0:0:1.10" />
+            <DoubleAnimation Storyboard.TargetName="RecordFog0Transform" Storyboard.TargetProperty="Y" From="0" To="-12" Duration="0:0:1.10" />
+            <DoubleAnimationUsingKeyFrames Storyboard.TargetName="RecordFog1" Storyboard.TargetProperty="Opacity" Duration="0:0:1.10">
+                <LinearDoubleKeyFrame KeyTime="0:0:0.00" Value="0" />
+                <LinearDoubleKeyFrame KeyTime="0:0:0.38" Value="0.36" />
+                <LinearDoubleKeyFrame KeyTime="0:0:1.10" Value="0" />
+            </DoubleAnimationUsingKeyFrames>
+            <DoubleAnimation Storyboard.TargetName="RecordFog1Transform" Storyboard.TargetProperty="X" From="0" To="-22" Duration="0:0:1.10" />
+            <DoubleAnimation Storyboard.TargetName="RecordFog1Transform" Storyboard.TargetProperty="Y" From="0" To="-16" Duration="0:0:1.10" />
+        </Storyboard>
+        <Storyboard x:Key="RecordLoopStoryboard" RepeatBehavior="Forever" AutoReverse="True">
+            <DoubleAnimation Storyboard.TargetName="RecordGlow" Storyboard.TargetProperty="Opacity" From="0.25" To="0.85" Duration="0:0:1.2" />
+            <DoubleAnimation Storyboard.TargetName="RecordFog0" Storyboard.TargetProperty="Opacity" From="0.08" To="0.32" Duration="0:0:1.2" />
+            <DoubleAnimation Storyboard.TargetName="RecordFog1" Storyboard.TargetProperty="Opacity" From="0.06" To="0.26" Duration="0:0:1.2" />
+        </Storyboard>
+        <Storyboard x:Key="TypingStoryboard" RepeatBehavior="3x" AutoReverse="True">
+            <DoubleAnimation Storyboard.TargetName="BounceTransform" Storyboard.TargetProperty="X" From="-1.5" To="1.5" Duration="0:0:0.08" />
+            <DoubleAnimation Storyboard.TargetName="WaveTransform" Storyboard.TargetProperty="Angle" From="-1" To="2" Duration="0:0:0.08" />
+        </Storyboard>
+    </UserControl.Resources>
+
+    <Viewbox Stretch="Uniform" StretchDirection="Both">
+    <Grid x:Name="MiuBody" Width="140" Height="140" RenderTransformOrigin="0.5,0.88">
+        <Grid.RenderTransform>
+            <TransformGroup>
+                <TranslateTransform x:Name="BounceTransform" />
+                <ScaleTransform x:Name="BreathTransform" ScaleX="1" ScaleY="1" />
+                <RotateTransform x:Name="WaveTransform" Angle="0" />
+            </TransformGroup>
+        </Grid.RenderTransform>
+
+        <Ellipse x:Name="CaptureFlash" IsHitTestVisible="False" Width="112" Height="104" Fill="#BDEFFF" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Ellipse.Effect>
+                <BlurEffect Radius="22" />
+            </Ellipse.Effect>
+        </Ellipse>
+        <Ellipse x:Name="RecordGlow" IsHitTestVisible="False" Margin="78,54,0,0" Width="42" Height="42" Fill="#FF5F78" Opacity="0.2" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Ellipse.Effect>
+                <BlurEffect Radius="16" />
+            </Ellipse.Effect>
+        </Ellipse>
+        <Rectangle x:Name="CaptureButtonHighlight" IsHitTestVisible="False" Margin="33,65,0,0" Width="32" Height="28" RadiusX="7" RadiusY="7" Fill="#BDEFFF" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Rectangle.Effect><BlurEffect Radius="7" /></Rectangle.Effect>
+        </Rectangle>
+        <Ellipse x:Name="RecordButtonHighlight" IsHitTestVisible="False" Margin="80,101,0,0" Width="26" Height="26" Fill="#FF5F78" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Ellipse.Effect><BlurEffect Radius="8" /></Ellipse.Effect>
+        </Ellipse>
+
+        <Ellipse x:Name="RecordFog0" IsHitTestVisible="False" Margin="70,58,0,0" Width="26" Height="18" Fill="#DDF7FF" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Ellipse.Effect><BlurEffect Radius="8" /></Ellipse.Effect>
+            <Ellipse.RenderTransform><TranslateTransform x:Name="RecordFog0Transform" /></Ellipse.RenderTransform>
+        </Ellipse>
+        <Ellipse x:Name="RecordFog1" IsHitTestVisible="False" Margin="88,66,0,0" Width="22" Height="16" Fill="#BDEFFF" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Ellipse.Effect><BlurEffect Radius="7" /></Ellipse.Effect>
+            <Ellipse.RenderTransform><TranslateTransform x:Name="RecordFog1Transform" /></Ellipse.RenderTransform>
+        </Ellipse>
+
+        <Image x:Name="MiuImage" Source="/MiuCap;component/Assets/Miao/Miu1.png" Stretch="Uniform" Width="140" Height="140" />
+
+        <Path x:Name="CaptureSwoosh0" Data="M 20 70 C 4 44, 22 16, 56 18" Stroke="#C9F4FF" StrokeThickness="3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Opacity="0" IsHitTestVisible="False">
+            <Path.Effect><BlurEffect Radius="4" /></Path.Effect>
+            <Path.RenderTransform><TranslateTransform x:Name="CaptureSwoosh0Transform" /></Path.RenderTransform>
+        </Path>
+        <Path x:Name="CaptureSwoosh1" Data="M 42 92 C 74 86, 94 62, 86 34" Stroke="#9AE7FF" StrokeThickness="2.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Opacity="0" IsHitTestVisible="False">
+            <Path.Effect><BlurEffect Radius="3.5" /></Path.Effect>
+            <Path.RenderTransform><TranslateTransform x:Name="CaptureSwoosh1Transform" /></Path.RenderTransform>
+        </Path>
+        <Ellipse x:Name="RecordFog2" IsHitTestVisible="False" Margin="58,66,0,0" Width="24" Height="17" Fill="#EAFBFF" Opacity="0" HorizontalAlignment="Left" VerticalAlignment="Top">
+            <Ellipse.Effect><BlurEffect Radius="7" /></Ellipse.Effect>
+            <Ellipse.RenderTransform><TranslateTransform x:Name="RecordFog2Transform" /></Ellipse.RenderTransform>
+        </Ellipse>
+
+        <Button x:Name="CaptureHitArea" Style="{StaticResource MiuHitArea}" Margin="32,64,0,0" Width="34" Height="30" HorizontalAlignment="Left" VerticalAlignment="Top" MouseEnter="CaptureHitArea_MouseEnter" Click="CaptureHitArea_Click" ToolTip="截屏" AutomationProperties.Name="截屏" />
+        <Button x:Name="RecordHitArea" Style="{StaticResource MiuHitArea}" Margin="64,84,0,0" Width="54" Height="50" HorizontalAlignment="Left" VerticalAlignment="Top" MouseEnter="RecordHitArea_MouseEnter" Click="RecordHitArea_Click" ToolTip="录屏" AutomationProperties.Name="录屏" />
+        <Button x:Name="SettingsHitArea" Style="{StaticResource MiuHitArea}" Margin="100,35,0,0" Width="24" Height="28" HorizontalAlignment="Left" VerticalAlignment="Top" Click="SettingsHitArea_Click" ToolTip="设置" AutomationProperties.Name="设置" />
+
+        <Grid x:Name="Eye" RenderTransformOrigin="0.5,0.5" Margin="65,31,0,0" Width="22" Height="16" HorizontalAlignment="Left" VerticalAlignment="Top" IsHitTestVisible="False">
+            <Grid.RenderTransform>
+                <ScaleTransform x:Name="EyeTransform" ScaleY="0.1" />
+            </Grid.RenderTransform>
+            <Path x:Name="Eyelid" Data="M 0 8 L 20 0 L 15 15 Z" Fill="#EAFBFF" Opacity="0" />
+        </Grid>
+
+        <Ellipse x:Name="CaptureParticle0" IsHitTestVisible="False" Width="10" Height="7" Fill="#DDF7FF" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Ellipse.Effect><BlurEffect Radius="3" /></Ellipse.Effect>
+            <Ellipse.RenderTransform><TranslateTransform x:Name="CaptureParticle0Transform" /></Ellipse.RenderTransform>
+        </Ellipse>
+        <Ellipse x:Name="CaptureParticle1" IsHitTestVisible="False" Width="8" Height="6" Fill="#BDEFFF" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Ellipse.Effect><BlurEffect Radius="3" /></Ellipse.Effect>
+            <Ellipse.RenderTransform><TranslateTransform x:Name="CaptureParticle1Transform" /></Ellipse.RenderTransform>
+        </Ellipse>
+        <Ellipse x:Name="CaptureParticle2" IsHitTestVisible="False" Width="7" Height="5" Fill="#EAFBFF" Opacity="0" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Ellipse.Effect><BlurEffect Radius="2" /></Ellipse.Effect>
+            <Ellipse.RenderTransform><TranslateTransform x:Name="CaptureParticle2Transform" /></Ellipse.RenderTransform>
+        </Ellipse>
+
+        <Path x:Name="FrostSpark" IsHitTestVisible="False" Data="M 18 18 L 20 23 L 25 25 L 20 27 L 18 32 L 16 27 L 11 25 L 16 23 Z" Fill="#C9F4FF" Opacity="0.65" />
+        <Path IsHitTestVisible="False" Data="M 119 14 L 120 17 L 123 18 L 120 19 L 119 22 L 118 19 L 115 18 L 118 17 Z" Fill="#C9F4FF" Opacity="0.55" />
+    </Grid>
+    </Viewbox>
+</UserControl>

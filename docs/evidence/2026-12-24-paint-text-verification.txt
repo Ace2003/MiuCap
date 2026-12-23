@@ -1,0 +1,12 @@
+Miu Cap Paint-style text verification — 2026-12-24
+
+PASS scripts/build.ps1 completed with 0 warnings and 0 errors.
+PASS core smoke checks: 39/39.
+PASS WPF UI smoke checks: 97/97.
+PASS encoding orientation and cancellation smoke checks: 3/3.
+PASS legacy inline text editor and drag code were removed.
+PASS all annotation defaults, including text and drawing colors, are red.
+PASS text editor uses a compact Paint-style box with a thin red border and corner handles.
+PASS text editor grows with content and stays within snapshot bounds.
+PASS canvas-coordinate dragging preserves the grab-point offset without drift.
+PASS Enter commits red text and removes the editor.

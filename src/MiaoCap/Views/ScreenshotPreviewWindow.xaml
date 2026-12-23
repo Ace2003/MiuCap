@@ -1,0 +1,77 @@
+<Window x:Class="MiaoCap.Views.ScreenshotPreviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:assets="clr-namespace:MiaoCap.Assets.Miao"
+        mc:Ignorable="d"
+        Title="Miu Cap — Screenshot"
+        Width="1100" Height="760"
+        MinWidth="640" MinHeight="420"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="CanResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True"
+        SnapsToDevicePixels="True"
+        KeyDown="Window_KeyDown">
+    <Border Margin="18" CornerRadius="20" Background="{StaticResource Paper}" BorderBrush="{StaticResource FrostBorder}" BorderThickness="1.2">
+        <Border.Effect>
+            <StaticResource ResourceKey="FrostShadow" />
+        </Border.Effect>
+        <Grid Margin="16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="0,0,0,12" MouseLeftButtonDown="Header_MouseLeftButtonDown">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal">
+                    <assets:MiuControl x:Name="PreviewMiu" Width="86" Height="74" Cursor="Hand" ToolTip="{Binding AnnotateTooltip}" MouseLeftButtonUp="Miu_MouseLeftButtonUp" />
+                    <StackPanel VerticalAlignment="Center" Margin="4,0,0,0">
+                        <TextBlock Text="{Binding ScreenshotStatusText}" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource Ink}" />
+                        <TextBlock x:Name="FilePathText" FontSize="10.5" Foreground="{StaticResource Muted}" TextTrimming="CharacterEllipsis" MaxWidth="560" Margin="0,2,0,0" />
+                    </StackPanel>
+                </StackPanel>
+                <Button x:Name="MaximizeButton"
+                        Grid.Column="1"
+                        Style="{StaticResource IconButton}"
+                        Width="34"
+                        Height="34"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Click="Maximize_Click"
+                        ToolTip="最大化 / 还原"
+                        AutomationProperties.Name="最大化 / 还原">
+                    <TextBlock x:Name="MaximizeIcon" Text="□" FontSize="16" FontWeight="SemiBold" />
+                </Button>
+            </Grid>
+
+            <Border Grid.Row="1" Background="{StaticResource CanvasSurface}" BorderBrush="{StaticResource CanvasBorder}" BorderThickness="1" CornerRadius="12" Padding="10" Margin="0,0,0,12">
+                <Image x:Name="PreviewImage"
+                       Stretch="Uniform"
+                       StretchDirection="DownOnly"
+                       RenderOptions.BitmapScalingMode="HighQuality"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center" />
+            </Border>
+
+            <Grid Grid.Row="2">
+                <TextBlock x:Name="StatusText" VerticalAlignment="Center" Foreground="{StaticResource Muted}" FontSize="11" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="AnnotateButton" Content="{Binding AnnotateText}" Style="{StaticResource PrimaryButton}" Click="Annotate_Click" Margin="0,0,6,0" MinWidth="88" Padding="12,7" />
+                    <Button Content="{Binding CopyText}" Style="{StaticResource QuietButton}" Click="Copy_Click" Margin="0,0,6,0" MinWidth="76" />
+                    <Button Content="{Binding SaveAsText}" Style="{StaticResource ToolbarButton}" Click="SaveAs_Click" Margin="0,0,6,0" MinWidth="96" Padding="12,7" />
+                    <Button Content="{Binding CloseText}" Style="{StaticResource ToolbarButton}" Click="Close_Click" MinWidth="76" Padding="12,7" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

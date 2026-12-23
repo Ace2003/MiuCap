@@ -1,0 +1,11 @@
+Miu Cap text drag verification — 2026-12-24
+
+PASS scripts/build.ps1 completed with 0 warnings and 0 errors.
+PASS core smoke checks: 39/39.
+PASS WPF UI smoke checks: 99/99.
+PASS encoding orientation and cancellation smoke checks: 3/3.
+PASS the compact 240x80 text box captures the text box itself and preserves the grab-point offset.
+PASS normal press-and-drag inside the text box moves the editor after the drag threshold.
+PASS small movement inside the text box preserves caret editing.
+PASS the editor can still move to the top-left and bottom-right bounds.
+PASS Enter commits text at the dragged position and removes the dashed editor.

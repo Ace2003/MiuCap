@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/MiaoCap.Core/MiaoCap.Core.csproj" />
+    <Project Path="src/MiaoCap/MiaoCap.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/MiaoCap.Smoke/MiaoCap.Smoke.csproj" />
+    <Project Path="tests/MiaoCap.UiSmoke/MiaoCap.UiSmoke.csproj" />
+    <Project Path="tests/MiaoCap.EncodingSmoke/MiaoCap.EncodingSmoke.csproj" />
+  </Folder>
+</Solution>

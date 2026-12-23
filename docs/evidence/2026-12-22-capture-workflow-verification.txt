@@ -1,0 +1,3 @@
+﻿PASS isolated Miu Cap instance launched
+FAIL full desktop workflow could not complete because Windows LockApp held the foreground process and synthetic mouse input did not reach the region selector.
+NOTE See 2026-12-22-fill-annotation-verification.txt for the verified build, smoke, and live WPF host results for this iteration.

@@ -1,0 +1,13 @@
+Miu Cap recording interaction verification — 2026-12-24
+
+PASS scripts/build.ps1 completed with 0 warnings and 0 errors.
+PASS core smoke checks: 39/39.
+PASS WPF UI smoke checks: 95/95.
+PASS encoding orientation and cancellation smoke checks: 3/3.
+PASS screenshot and recording text editors use transparent dashed fills.
+PASS recording annotation toolbar is centered at the screen top.
+PASS recording annotation toolbar retracts and can be revealed again.
+PASS Recording controls use a semi-transparent surface and include Cancel.
+PASS Cancel raises the cancellation event.
+PASS cancelled recording removes its partial MP4 output.
+PASS runtime evidence was rendered for the snapshot, toolbar, and Recording controls.

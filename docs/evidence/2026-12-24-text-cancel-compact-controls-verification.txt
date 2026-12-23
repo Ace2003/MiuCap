@@ -1,0 +1,12 @@
+Miu Cap text cancel and compact controls verification — 2026-12-24
+
+PASS scripts/build.ps1 completed with 0 warnings and 0 errors.
+PASS core smoke checks: 39/39.
+PASS WPF UI smoke checks: 102/102.
+PASS encoding orientation and cancellation smoke checks: 3/3.
+PASS Enter on empty text cancels and removes the text editor.
+PASS right-click inside the annotation canvas cancels the text editor.
+PASS Recording controls are compact and semi-transparent.
+PASS Recording controls contain only the red status dot, Annotate, Cancel, and Stop.
+PASS Recording controls support window dragging without intercepting button clicks.
+PASS runtime evidence was rendered for the compact Recording controls.

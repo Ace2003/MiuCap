@@ -1,0 +1,10 @@
+Miu Cap arrow and hover motion verification — 2026-12-24
+
+PASS scripts/build.ps1 completed with 0 warnings and 0 errors.
+PASS core smoke checks: 39/39.
+PASS WPF UI smoke checks: 116/116.
+PASS encoding orientation and cancellation smoke checks: 3/3.
+PASS screenshot and recording annotation toolbars use Arrow instead of Line.
+PASS capture hover has two icy swoosh layers and a broad flash inspired by MiuAct1.gif.
+PASS record hover has three leftward fog layers and a delayed red pulse inspired by MiuAct2.gif.
+PASS runtime evidence was rendered for both hover states.

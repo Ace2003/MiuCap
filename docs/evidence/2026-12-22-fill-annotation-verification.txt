@@ -1,0 +1,11 @@
+Miu Cap fill and annotation UI verification — 2026-12-22
+
+PASS scripts/build.ps1 completed with 0 warnings and 0 errors.
+PASS core smoke checks: 36/36.
+PASS WPF UI smoke checks: 64/64.
+PASS encoding orientation smoke checks: 2/2.
+PASS Miu1.png is packaged and used directly, with a transparent exterior, ice-blue body, dark device panel, and original red/light-blue UI details.
+PASS live WPF host verified the shared pointer-drag path, canvas-coordinate movement, Alt-drag focus return, and committed text origin.
+PASS runtime evidence rendered for the filled Miu toolbar and compact annotation window.
+
+NOTE: The full desktop automation workflow was attempted, but Windows LockApp held the foreground process and blocked synthetic mouse delivery to the region selector. No end-to-end desktop workflow pass is claimed for this iteration.

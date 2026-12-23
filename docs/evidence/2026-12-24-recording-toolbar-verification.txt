@@ -1,0 +1,12 @@
+Miu Cap recording toolbar verification — 2026-12-24
+
+PASS scripts/build.ps1 completed with 0 warnings and 0 errors.
+PASS core smoke checks: 39/39.
+PASS WPF UI smoke checks: 107/107.
+PASS encoding orientation and cancellation smoke checks: 3/3.
+PASS recording annotation toolbar starts at the screen top center.
+PASS recording annotation toolbar is compact and semi-transparent.
+PASS recording annotation toolbar drags horizontally without changing its top position.
+PASS recording annotation toolbar hides immediately on deactivation.
+PASS recording annotation toolbar still supports inactivity retract and edge reveal.
+PASS runtime evidence was rendered for the compact toolbar.
