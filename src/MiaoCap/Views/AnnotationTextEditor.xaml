@@ -38,7 +38,6 @@
                  AcceptsReturn="False"
                  TextWrapping="NoWrap"
                  VerticalContentAlignment="Center"
-                 AutomationProperties.Name="批注文本输入框"
                  TextChanged="Editor_TextChanged"
                  KeyDown="Editor_KeyDown"
                  LostFocus="Editor_LostFocus" />

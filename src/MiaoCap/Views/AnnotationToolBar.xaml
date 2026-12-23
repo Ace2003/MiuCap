@@ -15,16 +15,16 @@
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
             <Border Background="{StaticResource SnapshotButton}" CornerRadius="10" Padding="5" Margin="0,0,7,0">
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                    <Button x:Name="ColorButton" Style="{StaticResource CompactSnapshotToolButton}" Click="Color_Click" Margin="0,0,4,0" Padding="7,5" ToolTip="批注颜色" AutomationProperties.Name="批注颜色">
+                    <Button x:Name="ColorButton" Style="{StaticResource CompactSnapshotToolButton}" Click="Color_Click" Margin="0,0,4,0" Padding="7,5" ToolTip="{Binding ColorText}" AutomationProperties.Name="{Binding ColorText}">
                         <StackPanel Orientation="Horizontal">
                             <Ellipse x:Name="ColorSwatch" Width="14" Height="14" Fill="#E53935" Stroke="{StaticResource SnapshotText}" StrokeThickness="1" Margin="0,0,6,0" />
-                            <TextBlock Text="颜色" VerticalAlignment="Center" />
+                            <TextBlock Text="{Binding ColorText}" VerticalAlignment="Center" />
                         </StackPanel>
                     </Button>
                     <Border Width="1" Background="{StaticResource SnapshotToolbarBorder}" Margin="3,3" />
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="5,0,0,0">
-                        <TextBlock Text="字号" Foreground="{StaticResource SnapshotMuted}" FontSize="11" VerticalAlignment="Center" Margin="0,0,5,0" />
-                        <ComboBox x:Name="FontSizeCombo" Style="{StaticResource SnapshotComboBox}" Width="66" SelectedIndex="2" SelectionChanged="FontSizeCombo_SelectionChanged" AutomationProperties.Name="字号">
+                        <TextBlock Text="{Binding FontSizeText}" Foreground="{StaticResource SnapshotMuted}" FontSize="11" VerticalAlignment="Center" Margin="0,0,5,0" />
+                        <ComboBox x:Name="FontSizeCombo" Style="{StaticResource SnapshotComboBox}" Width="66" SelectedIndex="2" SelectionChanged="FontSizeCombo_SelectionChanged" AutomationProperties.Name="{Binding FontSizeText}">
                             <ComboBoxItem Content="16" Tag="16" />
                             <ComboBoxItem Content="20" Tag="20" />
                             <ComboBoxItem Content="24" Tag="24" />
@@ -38,31 +38,31 @@
             <Border Width="1" Background="{StaticResource SnapshotToolbarBorder}" Margin="1,3" />
 
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="7,0,4,0">
-                <Button x:Name="ArrowToolButton" Style="{StaticResource CompactSnapshotToolButton}" Tag="{x:Static core:AnnotationTool.Arrow}" Click="Tool_Click" AutomationProperties.Name="{Binding ArrowText}" ToolTip="箭头">
+                <Button x:Name="ArrowToolButton" Style="{StaticResource CompactSnapshotToolButton}" Tag="{x:Static core:AnnotationTool.Arrow}" Click="Tool_Click" AutomationProperties.Name="{Binding ArrowText}" ToolTip="{Binding ArrowText}">
                     <StackPanel Orientation="Horizontal">
                         <Path Width="16" Height="16" Data="M 2 13 L 14 3 M 14 3 L 8 3 M 14 3 L 14 9" Stroke="{StaticResource SnapshotText}" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                         <TextBlock Text="{Binding ArrowText}" Margin="6,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
-                <Button x:Name="PenToolButton" Style="{StaticResource CompactSnapshotToolButton}" Tag="{x:Static core:AnnotationTool.Pen}" Click="Tool_Click" AutomationProperties.Name="{Binding PenText}" ToolTip="画笔">
+                <Button x:Name="PenToolButton" Style="{StaticResource CompactSnapshotToolButton}" Tag="{x:Static core:AnnotationTool.Pen}" Click="Tool_Click" AutomationProperties.Name="{Binding PenText}" ToolTip="{Binding PenText}">
                     <StackPanel Orientation="Horizontal">
                         <Path Width="16" Height="16" Data="M 2 12 L 5 5 L 9 9 L 12 3 L 15 12" Stroke="{StaticResource SnapshotText}" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" />
                         <TextBlock Text="{Binding PenText}" Margin="6,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
-                <Button x:Name="RectangleToolButton" Style="{StaticResource CompactSnapshotToolButton}" Tag="{x:Static core:AnnotationTool.Rectangle}" Click="Tool_Click" AutomationProperties.Name="{Binding RectangleText}" ToolTip="矩形">
+                <Button x:Name="RectangleToolButton" Style="{StaticResource CompactSnapshotToolButton}" Tag="{x:Static core:AnnotationTool.Rectangle}" Click="Tool_Click" AutomationProperties.Name="{Binding RectangleText}" ToolTip="{Binding RectangleText}">
                     <StackPanel Orientation="Horizontal">
                         <Rectangle Width="15" Height="12" RadiusX="2" Stroke="{StaticResource SnapshotText}" StrokeThickness="1.7" />
                         <TextBlock Text="{Binding RectangleText}" Margin="6,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
-                <Button x:Name="TextToolButton" Style="{StaticResource CompactSnapshotToolButton}" Tag="{x:Static core:AnnotationTool.Text}" Click="Tool_Click" AutomationProperties.Name="{Binding TextText}" ToolTip="文字">
+                <Button x:Name="TextToolButton" Style="{StaticResource CompactSnapshotToolButton}" Tag="{x:Static core:AnnotationTool.Text}" Click="Tool_Click" AutomationProperties.Name="{Binding TextText}" ToolTip="{Binding TextText}">
                     <StackPanel Orientation="Horizontal">
                         <Path Width="16" Height="16" Data="M 3 3 H 13 M 8 3 V 14 M 5 14 H 11" Stroke="{StaticResource SnapshotText}" StrokeThickness="1.7" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                         <TextBlock Text="{Binding TextText}" Margin="6,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
-                <Button x:Name="OcclusionToolButton" Style="{StaticResource CompactSnapshotToolButton}" Tag="{x:Static core:AnnotationTool.Occlusion}" Click="Tool_Click" AutomationProperties.Name="{Binding OcclusionText}" ToolTip="遮挡">
+                <Button x:Name="OcclusionToolButton" Style="{StaticResource CompactSnapshotToolButton}" Tag="{x:Static core:AnnotationTool.Occlusion}" Click="Tool_Click" AutomationProperties.Name="{Binding OcclusionText}" ToolTip="{Binding OcclusionText}">
                     <StackPanel Orientation="Horizontal">
                         <Rectangle Width="15" Height="12" RadiusX="2" Fill="{StaticResource SnapshotMuted}" />
                         <TextBlock Text="{Binding OcclusionText}" Margin="6,0,0,0" VerticalAlignment="Center" />
@@ -73,13 +73,13 @@
             <Border Width="1" Background="{StaticResource SnapshotToolbarBorder}" Margin="1,3" />
 
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="4,0,7,0">
-                <Button x:Name="UndoButton" Style="{StaticResource CompactSnapshotToolButton}" Click="Undo_Click" AutomationProperties.Name="{Binding UndoText}" ToolTip="撤销">
+                <Button x:Name="UndoButton" Style="{StaticResource CompactSnapshotToolButton}" Click="Undo_Click" AutomationProperties.Name="{Binding UndoText}" ToolTip="{Binding UndoText}">
                     <StackPanel Orientation="Horizontal">
                         <Path Width="16" Height="16" Data="M 6 4 L 2 8 L 6 12 M 3 8 H 10 A 4 4 0 0 1 14 12" Stroke="{StaticResource SnapshotText}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                         <TextBlock Text="{Binding UndoText}" Margin="6,0,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                 </Button>
-                <Button x:Name="ClearButton" Style="{StaticResource CompactSnapshotToolButton}" Click="Clear_Click" AutomationProperties.Name="{Binding ClearText}" ToolTip="清除">
+                <Button x:Name="ClearButton" Style="{StaticResource CompactSnapshotToolButton}" Click="Clear_Click" AutomationProperties.Name="{Binding ClearText}" ToolTip="{Binding ClearText}">
                     <StackPanel Orientation="Horizontal">
                         <Path Width="16" Height="16" Data="M 3 5 H 13 M 6 5 V 13 H 10 V 5 M 5 5 V 3 H 11 V 5" Stroke="{StaticResource SnapshotText}" StrokeThickness="1.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" />
                         <TextBlock Text="{Binding ClearText}" Margin="6,0,0,0" VerticalAlignment="Center" />

@@ -56,7 +56,7 @@
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
                                 <TextBox x:Name="SaveDirectoryBox" Grid.Column="0" Style="{StaticResource FrostTextBox}" />
-                                <Button x:Name="BrowseButton" Grid.Column="1" Content="Browse…" Style="{StaticResource QuietButton}" Click="Browse_Click" Margin="8,0,0,0" Padding="12,6" />
+                                <Button x:Name="BrowseButton" Grid.Column="1" Style="{StaticResource QuietButton}" Click="Browse_Click" Margin="8,0,0,0" Padding="12,6" />
                             </Grid>
 
                             <WrapPanel Orientation="Horizontal">
@@ -67,7 +67,7 @@
                                 <CheckBox x:Name="WatermarkCheck" Width="235" Style="{StaticResource FrostCheckBox}" />
                             </WrapPanel>
 
-                            <Button x:Name="SoundTestButton" Content="试听音效" Style="{StaticResource QuietButton}" Click="SoundTest_Click" HorizontalAlignment="Left" Padding="8,4" Margin="0,-4,0,10" />
+                            <Button x:Name="SoundTestButton" Style="{StaticResource QuietButton}" Click="SoundTest_Click" HorizontalAlignment="Left" Padding="8,4" Margin="0,-4,0,10" />
 
                             <Grid Margin="0,4,0,12">
                                 <Grid.ColumnDefinitions>
@@ -141,10 +141,10 @@
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <Button x:Name="ExitButton" Style="{StaticResource DangerButton}" Click="Exit_Click" ToolTip="Exit Miao Cap" />
+                    <Button x:Name="ExitButton" Style="{StaticResource DangerButton}" Click="Exit_Click" />
                     <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
-                        <Button x:Name="CancelButton" Content="Cancel" Style="{StaticResource QuietButton}" Click="Cancel_Click" MinWidth="88" Margin="0,0,8,0" />
-                        <Button x:Name="SaveButton" Content="Save" Style="{StaticResource PrimaryButton}" Click="Save_Click" MinWidth="96" Padding="13,8" />
+                        <Button x:Name="CancelButton" Style="{StaticResource QuietButton}" Click="Cancel_Click" MinWidth="88" Margin="0,0,8,0" />
+                        <Button x:Name="SaveButton" Style="{StaticResource PrimaryButton}" Click="Save_Click" MinWidth="96" Padding="13,8" />
                     </StackPanel>
                 </Grid>
             </Border>

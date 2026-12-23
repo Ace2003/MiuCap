@@ -1,9 +1,11 @@
 using System.Globalization;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media;
 using MiaoCap.Core.Annotation;
+using MiaoCap.Utilities;
 using WpfPoint = System.Windows.Point;
 
 namespace MiaoCap.Views;
@@ -20,6 +22,7 @@ public partial class AnnotationTextEditor : UserControl
     public AnnotationTextEditor()
     {
         InitializeComponent();
+        AutomationProperties.SetName(Editor, Strings.Get("TextInput"));
         Width = 120;
         Height = 44;
     }

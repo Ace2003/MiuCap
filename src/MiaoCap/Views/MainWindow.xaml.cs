@@ -125,6 +125,7 @@ public partial class MainWindow : Window
     {
         Topmost = _settings.AlwaysOnTop;
         Miu.AnimationsEnabled = _settings.AnimationsEnabled;
+        Miu.ApplyLanguage();
         MainRoot.LayoutTransform = new ScaleTransform(_settings.ToolbarScale, _settings.ToolbarScale);
         AlwaysOnTopMenuItem.IsChecked = _settings.AlwaysOnTop;
         AnimationsMenuItem.IsChecked = _settings.AnimationsEnabled;

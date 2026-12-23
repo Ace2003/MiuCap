@@ -6,7 +6,7 @@ Date: 2026-12-22
 
 - `scripts\build.ps1`: 0 warnings, 0 errors.
 - Smoke harness: 39/39 checks passed.
-- WPF UI smoke harness: 120/120 checks passed.
+- WPF UI smoke harness: 126/126 checks passed.
 - Encoding orientation, async startup, and cancellation smoke harness: 4/4 checks passed.
 - Release files copied to `dist/MiaoCap`; the current iteration was verified with build/smoke checks and live WPF runtime evidence.
 
@@ -62,6 +62,8 @@ Date: 2026-12-22
 - `2026-12-22-annotation-toolbar.png` — annotation color and font-size controls.
 - `2026-12-22-annotation-text-editor.png` — draggable annotation text editor.
 - `2026-12-22-miu1-toolbar.png` — supplied Miu1 artwork used directly in the floating toolbar.
+- `2026-12-24-installer-runtime.png` — installed self-contained app running without DOTNET_ROOT.
+- `2026-12-24-language-installer-verification.txt` — localization and standalone installer verification summary.
 - `2026-12-24-recording-startup-verification.txt` — asynchronous recording startup and 37 ms smoke-probe result.
 - `2026-12-24-move-icon-verification.txt` — Move mode, translucent toolbar, and icon verification summary.
 - `2026-12-24-arrow-hover-verification.txt` — Arrow toolbar and GIF-inspired hover verification summary.

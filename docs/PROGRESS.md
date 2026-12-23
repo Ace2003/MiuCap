@@ -228,11 +228,21 @@ Implemented and verified:
 - Switched recording startup to the software H.264 path to avoid hardware encoder probing delays.
 - Added async startup coverage; the smoke probe reached capture state in 37 ms on a 64×64 region.
 
+### Localization and self-contained Windows release
+
+Implemented and verified:
+
+- Confirmed Simplified Chinese and English settings, with Simplified Chinese as the default.
+- Completed English translations for annotation tools, settings, recording status, tooltips, and accessibility names.
+- Published a self-contained win-x64 single-file executable and built an Inno Setup installer plus portable ZIP.
+- Reinstalled the final setup silently and launched the installed app with `DOTNET_ROOT` removed.
+- Documented Windows 10/11 x64 support and the no-additional-runtime installation flow.
+
 ### Verification summary
 
 - `scripts\build.ps1`: **0 warnings, 0 errors**.
 - Smoke harness: **39/39 passed**.
-- WPF UI smoke harness: **120/120 passed**.
+- WPF UI smoke harness: **126/126 passed**.
 - Encoding orientation, async startup, and cancellation smoke harness: **4/4 passed**.
 - Packaged build output launched on the real desktop; screenshot preview and recording controls showed enabled Annotate buttons, and the recording button opened live annotation.
 - Miu artwork embedded actions, direct dragging, and ring-charm Settings entry were verified.

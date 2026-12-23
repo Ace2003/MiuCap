@@ -18,6 +18,7 @@ public partial class RecordingStartWindow : Window
         InitializeComponent();
         _region = region;
         StartMiu.AnimationsEnabled = settings.AnimationsEnabled;
+        RecordingText.Text = Strings.Get("RecordingStart");
         _closeTimer = new DispatcherTimer
         {
             Interval = TimeSpan.FromMilliseconds(360)

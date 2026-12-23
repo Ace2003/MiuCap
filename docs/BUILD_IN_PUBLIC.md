@@ -227,3 +227,17 @@ Verified basis:
 - WPF UI smoke checks passed 120/120.
 - Encoding orientation, async startup, and cancellation smoke checks passed 4/4.
 - The async startup probe reported 37 ms to capture state on a 64×64 region.
+
+## 2026-12-24 — Localization and self-contained Windows installer
+
+> Settings now provide complete Simplified Chinese and English localization. The Windows x64 release is self-contained, so users do not need to install .NET, plugins, or services separately.
+
+Verified basis:
+
+- Release build completed with 0 warnings and 0 errors.
+- Core smoke checks passed 39/39.
+- WPF UI smoke checks passed 126/126.
+- Encoding orientation, async startup, and cancellation smoke checks passed 4/4.
+- The final Inno Setup package installed silently with exit code 0.
+- The installed self-contained app launched with `DOTNET_ROOT` removed.
+- Release assets include a Windows installer and portable ZIP for Windows 10/11 x64.

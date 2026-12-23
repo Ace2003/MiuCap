@@ -31,7 +31,26 @@ Working in `dist/MiaoCap`:
 - Control windows positioned outside the recorded region
 - Compact frost/navy settings for save folder, hotkeys, animation, sound, startup, topmost, size, language, watermark, and application exit
 
-Not yet complete: audio recording, social beautification, installer, measured performance targets, and migration to Windows Graphics Capture.
+Not yet complete: audio recording, social beautification, measured performance targets, and migration to Windows Graphics Capture.
+
+## Install
+
+Download the latest Windows installer from [GitHub Releases](https://github.com/Ace2003/MiuCap/releases).
+
+**Supported platforms**
+
+- Windows 10 or Windows 11
+- 64-bit (x64)
+- No separate .NET runtime, plugin, or service installation is required; the app is self-contained and works offline.
+
+**Install steps**
+
+1. Download `MiuCap-0.2.0-win-x64-setup.exe`.
+2. Run the installer and choose the installation folder.
+3. Optionally create a desktop shortcut.
+4. Launch Miu Cap from the Start Menu, desktop shortcut, or the final installer page.
+
+A portable ZIP is also available. Extract it anywhere and run `MiuCap.exe` directly.
 
 ## Build
 
@@ -40,6 +59,14 @@ Not yet complete: audio recording, social beautification, installer, measured pe
 ```
 
 The script uses the portable .NET 10 SDK under `.tools/dotnet`, builds to an isolated output, runs the core, WPF UI, and encoding smoke checks, and copies release files to `dist/MiaoCap`.
+
+To build the self-contained Windows installer and portable ZIP:
+
+```powershell
+.\scripts\package-release.ps1 -Version 0.2.0
+```
+
+This requires Inno Setup 6 and writes the release assets to `artifacts/installer`.
 
 ## Run
 
@@ -59,7 +86,7 @@ The executable is:
 dist\MiaoCap\MiuCap.exe
 ```
 
-This is a framework-dependent build and uses the portable runtime in `.tools/dotnet`.
+This development output is framework-dependent and uses the portable runtime in `.tools/dotnet`. The Windows installer and portable ZIP from `scripts/package-release.ps1` are self-contained and do not require .NET to be installed.
 
 ## Controls
 
@@ -75,7 +102,7 @@ Captures are saved to `Pictures\Miu Cap` by default. Screenshots are PNG; record
 
 - Release build: 0 warnings, 0 errors.
 - Core smoke checks: 39/39 passed.
-- WPF UI smoke checks: 120/120 passed.
+- WPF UI smoke checks: 126/126 passed.
 - Encoding orientation, async startup, and cancellation smoke checks: 4/4 passed.
 - Real desktop screenshot, clipboard, PNG export, recording, and annotation verified.
 - Miu toolbar uses embedded image hit areas, drags directly, and opens Settings from the ring charm.

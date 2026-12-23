@@ -29,6 +29,8 @@ public partial class AnnotationToolBar : UserControl
     public string CurrentColor { get; private set; } = "#E53935";
     public double TextFontSize { get; private set; } = 24;
 
+    public string ColorText => Strings.Get("Color");
+    public string FontSizeText => Strings.Get("FontSize");
     public string ArrowText => Strings.Get("Arrow");
     public string LineText => Strings.Get("Line");
     public string RectangleText => Strings.Get("Rectangle");

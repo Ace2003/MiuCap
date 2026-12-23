@@ -1,5 +1,4 @@
 using System.IO;
-using System.Reflection;
 using Microsoft.Win32;
 
 namespace MiaoCap.Services;
@@ -23,7 +22,7 @@ public sealed class StartupService
             return;
         }
 
-        var executable = Path.ChangeExtension(Assembly.GetExecutingAssembly().Location, ".exe");
+        var executable = Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "MiuCap.exe");
         key.SetValue(ValueName, $"\"{executable}\"");
     }
 }

@@ -212,6 +212,22 @@ static int Run()
 
             var exitButton = FindByName(settingsWindow, "ExitButton") as Button;
             Check("settings has an Exit button", exitButton is not null);
+            var languageCombo = FindByName(settingsWindow, "LanguageCombo") as ComboBox;
+            Check("settings offers Simplified Chinese and English", languageCombo is not null && languageCombo.Items.Count == 2 && languageCombo.SelectedIndex == 0);
+            Check("Simplified Chinese is the default language", settings.Language == "zh-CN");
+            Strings.CurrentLanguage = "en-US";
+            Check("English translates annotation tools", Strings.Get("Rectangle") == "Rectangle" && Strings.Get("Occlusion") == "Occlude" && Strings.Get("Undo") == "Undo");
+            Check("English translates settings and recording text", Strings.Get("Color") == "Color" && Strings.Get("FontSize") == "Font size" && Strings.Get("RecordingStart") == "Recording…" && Strings.Get("CloseSnapshot") == "Close snapshot");
+            var englishMiu = new MiaoCap.Assets.Miao.MiuControl();
+            var englishCapture = FindByName(englishMiu, "CaptureHitArea") as Button;
+            var englishRecord = FindByName(englishMiu, "RecordHitArea") as Button;
+            var englishSettings = FindByName(englishMiu, "SettingsHitArea") as Button;
+            Check("Miu action tooltips are localized in English", englishCapture?.ToolTip as string == "Capture" && englishRecord?.ToolTip as string == "Record" && englishSettings?.ToolTip as string == "Settings");
+            var englishRecordingStart = new RecordingStartWindow(new CaptureRegion(0, 0, 100, 100), settings);
+            var englishRecordingText = FindByName(englishRecordingStart, "RecordingText") as TextBlock;
+            Check("recording start status is localized in English", englishRecordingText?.Text == "Recording…");
+            englishRecordingStart.Close();
+            Strings.CurrentLanguage = "zh-CN";
             Check("settings has a watermark toggle", FindByName(settingsWindow, "WatermarkCheck") is CheckBox);
             Check("settings has a sound test button", FindByName(settingsWindow, "SoundTestButton") is Button);
             Check("settings Exit button is localized", exitButton?.Content as string == Strings.Get("Exit"));

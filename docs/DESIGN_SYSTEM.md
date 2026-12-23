@@ -99,6 +99,12 @@ Asset locations:
 - Preview, annotation, and recording controls share the same frost/navy tokens.
 - Screenshot and annotation canvases remain light so captured content is easy to judge.
 
+## Localization
+
+- Settings offers Simplified Chinese and English, with Simplified Chinese as the default.
+- User-visible controls, tooltips, status messages, and accessibility names use the shared string table.
+- English uses full labels such as Rectangle, Occlude, Font size, and Close snapshot.
+
 ## Accessibility
 
 - Visible keyboard focus uses ice-blue borders

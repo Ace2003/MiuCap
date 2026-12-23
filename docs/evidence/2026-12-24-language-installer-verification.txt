@@ -1,0 +1,13 @@
+Miu Cap localization and installer verification — 2026-12-24
+
+PASS scripts/build.ps1 completed with 0 warnings and 0 errors.
+PASS core smoke checks: 39/39.
+PASS WPF UI smoke checks: 126/126.
+PASS encoding orientation, async startup, and cancellation smoke checks: 4/4.
+PASS settings offer Simplified Chinese and English with Simplified Chinese as default.
+PASS English translations cover annotation tools, settings, recording status, tooltips, and accessibility names.
+PASS self-contained win-x64 single-file publish completed without warnings.
+PASS Inno Setup installer compiled successfully.
+PASS final setup installed silently with exit code 0.
+PASS installed app launched with DOTNET_ROOT removed.
+PASS portable ZIP was created alongside the installer.

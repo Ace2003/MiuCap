@@ -1,6 +1,7 @@
 using System.IO;
 using System.Runtime.InteropServices;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Input;
 using System.Windows.Media;
 using Microsoft.Win32;
@@ -22,6 +23,8 @@ public partial class ScreenshotPreviewWindow : Window
     public ScreenshotPreviewWindow(BitmapSource image, string filePath, AppSettings settings, Action closed)
     {
         InitializeComponent();
+        MaximizeButton.ToolTip = Strings.Get("MaximizeRestore");
+        AutomationProperties.SetName(MaximizeButton, Strings.Get("MaximizeRestore"));
         _image = image;
         _filePath = filePath;
         _closed = closed;

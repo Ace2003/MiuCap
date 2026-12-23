@@ -1,6 +1,8 @@
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Input;
 using System.Windows.Media.Animation;
+using MiaoCap.Utilities;
 using UserControl = System.Windows.Controls.UserControl;
 
 namespace MiaoCap.Assets.Miao;
@@ -26,6 +28,7 @@ public partial class MiuControl : UserControl
     public MiuControl()
     {
         InitializeComponent();
+        ApplyLanguage();
         Loaded += OnLoaded;
         Unloaded += OnUnloaded;
     }
@@ -45,6 +48,16 @@ public partial class MiuControl : UserControl
                 StopAllAnimations();
             }
         }
+    }
+
+    public void ApplyLanguage()
+    {
+        CaptureHitArea.ToolTip = Strings.Get("Capture");
+        RecordHitArea.ToolTip = Strings.Get("Record");
+        SettingsHitArea.ToolTip = Strings.Get("Settings");
+        AutomationProperties.SetName(CaptureHitArea, Strings.Get("Capture"));
+        AutomationProperties.SetName(RecordHitArea, Strings.Get("Record"));
+        AutomationProperties.SetName(SettingsHitArea, Strings.Get("Settings"));
     }
 
     private void OnLoaded(object sender, RoutedEventArgs e) => StartIdleAnimation();

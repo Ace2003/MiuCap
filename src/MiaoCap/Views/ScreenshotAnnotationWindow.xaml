@@ -37,8 +37,7 @@
                     VerticalAlignment="Top"
                     Margin="8"
                     Click="Close_Click"
-                    ToolTip="关闭"
-                    AutomationProperties.Name="关闭快照" />
+                    AutomationProperties.Name="Close snapshot" />
         </Grid>
         <views:ScreenshotToolBar x:Name="SnapshotToolBar"
                                  Grid.Row="1"

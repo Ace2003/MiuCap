@@ -1,5 +1,6 @@
 using System.IO;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
@@ -21,6 +22,8 @@ public partial class ScreenshotAnnotationWindow : Window
     public ScreenshotAnnotationWindow(BitmapSource source, AppSettings settings)
     {
         InitializeComponent();
+        CloseSnapshotButton.ToolTip = Strings.Get("CloseSnapshot");
+        AutomationProperties.SetName(CloseSnapshotButton, Strings.Get("CloseSnapshot"));
         _source = source;
         _settings = settings;
         SourceImage.Source = source;

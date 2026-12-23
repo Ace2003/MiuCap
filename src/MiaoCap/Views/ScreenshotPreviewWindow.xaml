@@ -48,8 +48,7 @@
                         HorizontalAlignment="Right"
                         VerticalAlignment="Top"
                         Click="Maximize_Click"
-                        ToolTip="最大化 / 还原"
-                        AutomationProperties.Name="最大化 / 还原">
+                        AutomationProperties.Name="Maximize / restore">
                     <TextBlock x:Name="MaximizeIcon" Text="□" FontSize="16" FontWeight="SemiBold" />
                 </Button>
             </Grid>
