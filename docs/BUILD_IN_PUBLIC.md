@@ -244,9 +244,9 @@ Verified basis:
 
 ## 2026-12-24 — Bilingual README and support section
 
-> The repository README now has English and Simplified Chinese versions with switch links, and both end with a WeChat Pay support section for Miu Cap.
+> The repository README now has English and Simplified Chinese versions with switch links, and both end with a WeChat Pay and WeChat chat support section for Miu Cap.
 
 Verified basis:
 
 - Both README language links resolve to existing files.
-- The supplied `money.png` is present and referenced by both READMEs.
+- The supplied `money.png` and `wechat.png` are present and referenced by both READMEs.

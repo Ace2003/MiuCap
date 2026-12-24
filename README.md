@@ -134,10 +134,12 @@ Phase 3 uses GDI `BitBlt` capture plus Media Foundation sink-writer encoding thr
 
 MIT. See `LICENSE`. Miu artwork and GIFs are user-supplied assets included with the owner's permission; confirm redistribution rights before publishing derivative works.
 
-## Buy Miu a star ≧▽≦
+## Buy Miu a ICE or Chat ≧▽≦
 
-If Miu Cap helps you, you can buy Miu a star through WeChat Pay. Thank you for supporting the project!
+Buy Miu an ICE or chat with Miu. Scan the QR codes below. Thank you for supporting the project!
 
 <p align="center">
-  <img src="money.png" width="280" alt="WeChat Pay QR code">
+  <img src="money.png" width="260" alt="WeChat Pay QR code">
+  &nbsp;&nbsp;
+  <img src="wechat.png" width="260" alt="WeChat QR code">
 </p>

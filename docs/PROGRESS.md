@@ -243,7 +243,7 @@ Implemented and verified:
 Implemented and verified:
 
 - Added a simplified Chinese README with English/Chinese switch links on both versions.
-- Added a WeChat Pay support section with the supplied `money.png` QR code at the end of both READMEs.
+- Added a WeChat Pay and WeChat chat support section with the supplied `money.png` and `wechat.png` QR codes at the end of both READMEs.
 - Verified both language links and the donation image path.
 
 ### Verification summary

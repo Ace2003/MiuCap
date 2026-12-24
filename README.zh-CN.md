@@ -136,10 +136,12 @@ Phase 3 使用 GDI `BitBlt` 截图，并通过 Vortice.MediaFoundation 的 Media
 
 MIT，详见 `LICENSE`。米乌插画和 GIF 为用户提供、经所有者授权随项目公开；发布衍生作品前请确认再分发权限。
 
-## 请米乌吃颗星星 ≧▽≦
+## Buy Miu a ICE or Chat ≧▽≦
 
-如果 Miu Cap 对你有帮助，可以通过微信支付请米乌吃颗星星。感谢你对项目的支持！
+请米乌吃根冰，或者和米乌聊聊天。扫描下方二维码，感谢你对项目的支持！
 
 <p align="center">
-  <img src="money.png" width="280" alt="微信收款码">
+  <img src="money.png" width="260" alt="微信收款码">
+  &nbsp;&nbsp;
+  <img src="wechat.png" width="260" alt="微信二维码">
 </p>
