@@ -238,6 +238,14 @@ Implemented and verified:
 - Reinstalled the final setup silently and launched the installed app with `DOTNET_ROOT` removed.
 - Documented Windows 10/11 x64 support and the no-additional-runtime installation flow.
 
+### Bilingual README and support section
+
+Implemented and verified:
+
+- Added a simplified Chinese README with English/Chinese switch links on both versions.
+- Added a WeChat Pay support section with the supplied `money.png` QR code at the end of both READMEs.
+- Verified both language links and the donation image path.
+
 ### Verification summary
 
 - `scripts\build.ps1`: **0 warnings, 0 errors**.

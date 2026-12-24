@@ -241,3 +241,12 @@ Verified basis:
 - The final Inno Setup package installed silently with exit code 0.
 - The installed self-contained app launched with `DOTNET_ROOT` removed.
 - Release assets include a Windows installer and portable ZIP for Windows 10/11 x64.
+
+## 2026-12-24 — Bilingual README and support section
+
+> The repository README now has English and Simplified Chinese versions with switch links, and both end with a WeChat Pay support section for Miu Cap.
+
+Verified basis:
+
+- Both README language links resolve to existing files.
+- The supplied `money.png` is present and referenced by both READMEs.
